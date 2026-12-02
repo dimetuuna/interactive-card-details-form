@@ -63,6 +63,7 @@ Users should be able to:
 
 - Live site: [https://live-preview-panel.vercel.app](https://live-preview-panel.vercel.app)
 - Source code: [https://github.com/dimetuuna/interactive-card-details-form](https://github.com/dimetuuna/interactive-card-details-form)
+- Frontend Mentor solution: [https://www.frontendmentor.io/solutions/live-preview-card-form-with-vanilla-js-validation-tags-and-a11y-ZaPCYbImEq](https://www.frontendmentor.io/solutions/live-preview-card-form-with-vanilla-js-validation-tags-and-a11y-ZaPCYbImEq)
 - Part of my portfolio: [https://dimetuuna.github.io/portfolio/en/](https://dimetuuna.github.io/portfolio/en/)
 
 ## My process
