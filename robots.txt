@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://live-preview-panel.vercel.app/sitemap.xml

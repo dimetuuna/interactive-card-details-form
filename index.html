@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+
+  <title>Interactive Card Details Form — Live Preview | Pablo Bermejo</title>
+  <meta name="description" content="Interactive card details form with a live card preview, 16-digit validation, error tags with examples and keyboard support. Vanilla HTML, CSS and JavaScript.">
+  <meta name="author" content="Pablo Bermejo Pérez">
+  <meta name="theme-color" content="#180c2f">
+  <link rel="canonical" href="https://live-preview-panel.vercel.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pablo Bermejo — Front-end Portfolio">
+  <meta property="og:title" content="Interactive Card Details Form — Live Preview &amp; Validation">
+  <meta property="og:description" content="Interactive card details form with a live card preview, 16-digit validation, error tags with examples and keyboard support. Vanilla HTML, CSS and JavaScript.">
+  <meta property="og:url" content="https://live-preview-panel.vercel.app/">
+  <meta property="og:image" content="https://live-preview-panel.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Interactive card details form with a live card preview">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Card Details Form — Live Preview &amp; Validation">
+  <meta name="twitter:description" content="Interactive card details form with a live card preview, 16-digit validation, error tags with examples and keyboard support. Vanilla HTML, CSS and JavaScript.">
+  <meta name="twitter:image" content="https://live-preview-panel.vercel.app/og-image.png">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Interactive Card Details Form",
+    "description": "Interactive card details form with a live card preview, 16-digit validation, error tags with examples and keyboard support. Vanilla HTML, CSS and JavaScript.",
+    "url": "https://live-preview-panel.vercel.app/",
+    "image": "https://live-preview-panel.vercel.app/og-image.png",
+    "codeRepository": "https://github.com/dimetuuna/interactive-card-details-form",
+    "programmingLanguage": ["HTML", "CSS", "JavaScript"],
+    "keywords": "interactive card form, live preview, form validation, accessible form, vanilla javascript, frontend mentor",
+    "dateCreated": "2026-12-02",
+    "author": {
+      "@type": "Person",
+      "name": "Pablo Bermejo Pérez",
+      "url": "https://dimetuuna.github.io/portfolio/en/"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Pablo Bermejo — Front-end Portfolio",
+      "url": "https://dimetuuna.github.io/portfolio/en/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="app">
+
+    <!-- ===== Card preview ===== -->
+    <section class="visual" aria-label="Card preview">
+      <div class="card-stack">
+        <div class="card card--back">
+          <span class="card__cvc" data-preview="cvc">000</span>
+        </div>
+
+        <div class="card card--front">
+          <img class="card__logo" src="./images/card-logo.svg" alt="">
+          <p class="card__number" data-preview="number">0000 0000 0000 0000</p>
+          <p class="card__name" data-preview="name">Jane Appleseed</p>
+          <p class="card__expiry" data-preview="expiry">00/00</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Form / completed state ===== -->
+    <section class="panel">
+      <form class="form" id="card-form" novalidate>
+        <div class="field">
+          <label class="label" for="name">Cardholder Name</label>
+          <input class="input" id="name" name="name" type="text"
+                 placeholder="e.g. Jane Appleseed" autocomplete="cc-name"
+                 aria-describedby="error-name">
+          <p class="error" id="error-name" role="alert" hidden>
+            <span class="error__tag"></span>
+            <span class="error__hint"></span>
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="number">Card Number</label>
+          <input class="input" id="number" name="number" type="text" inputmode="numeric"
+                 placeholder="e.g. 1234 5678 9123 0000" autocomplete="cc-number"
+                 aria-describedby="error-number">
+          <p class="error" id="error-number" role="alert" hidden>
+            <span class="error__tag"></span>
+            <span class="error__hint"></span>
+          </p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <span class="label" id="exp-label">Exp. Date (MM/YY)</span>
+            <div class="exp-inputs">
+              <input class="input" id="month" name="month" type="text" inputmode="numeric"
+                     placeholder="MM" maxlength="2" aria-labelledby="exp-label"
+                     aria-describedby="error-exp" autocomplete="cc-exp-month">
+              <input class="input" id="year" name="year" type="text" inputmode="numeric"
+                     placeholder="YY" maxlength="2" aria-labelledby="exp-label"
+                     aria-describedby="error-exp" autocomplete="cc-exp-year">
+            </div>
+            <p class="error" id="error-exp" role="alert" hidden>
+              <span class="error__tag"></span>
+              <span class="error__hint"></span>
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="cvc">CVC</label>
+            <input class="input" id="cvc" name="cvc" type="text" inputmode="numeric"
+                   placeholder="e.g. 123" maxlength="3" autocomplete="cc-csc"
+                   aria-describedby="error-cvc">
+            <p class="error" id="error-cvc" role="alert" hidden>
+              <span class="error__tag"></span>
+              <span class="error__hint"></span>
+            </p>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Confirm</button>
+      </form>
+
+      <section class="complete" id="complete" hidden>
+        <img class="complete__icon" src="./images/icon-complete.svg" alt="" width="80" height="80">
+        <h1 class="complete__title">Thank you!</h1>
+        <p class="complete__subtitle">We've added your card details</p>
+        <button class="btn" type="button" id="continue">Continue</button>
+      </section>
+    </section>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener">Frontend Mentor</a>.
+    Coded by <a href="https://dimetuuna.github.io/portfolio/en/" target="_blank" rel="noopener">Pablo Bermejo Pérez</a>.
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+/* ==========================================================
+   Tokens — every colour comes from the challenge style guide
+   ========================================================== */
+:root {
+  --white: hsl(0, 100%, 100%);
+  --gray-200: hsl(270, 3%, 87%);
+  --gray-400: hsl(212, 12%, 71%);
+  --purple-950: hsl(278, 68%, 11%);
+  --purple-300: hsl(278, 94%, 30%);
+  --violet-400: hsl(249, 99%, 64%);
+  --red-400: hsl(0, 100%, 66%);
+
+  --font: "Space Grotesk", system-ui, sans-serif;
+  --radius: 8px;
+  --card-radius: 12px;
+
+  /* Card geometry: mobile values by default, desktop overrides below */
+  --card-w: 272px;
+  --card-left: 13px;
+  --card-top: 117px;
+  --card-back-x: 20.4%;
+  --card-back-y: -56.7%;
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--purple-950);
+  background: var(--white);
+}
+
+.app { flex: 1; }
+
+/* ==========================================================
+   Card preview
+   ========================================================== */
+.visual {
+  position: relative;
+  z-index: 1;
+  height: 240px;
+  background: url("./images/bg-main-mobile.png") top center / cover no-repeat;
+}
+
+.card-stack {
+  position: absolute;
+  top: var(--card-top);
+  left: var(--card-left);
+  width: var(--card-w);
+  aspect-ratio: 447 / 245;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  background-size: cover;
+  background-position: center;
+  container-type: inline-size;
+}
+
+.card--front {
+  z-index: 2;
+  background-image: url("./images/bg-card-front.png");
+}
+
+.card--back {
+  z-index: 1;
+  background-image: url("./images/bg-card-back.png");
+  transform: translate(var(--card-back-x), var(--card-back-y));
+}
+
+.card__logo {
+  position: absolute;
+  left: 7.2%;
+  top: 9.4%;
+  width: 18.8cqw;
+}
+
+.card__number {
+  position: absolute;
+  left: 7.2%;
+  top: 58%;
+  margin: 0;
+  color: var(--white);
+  font-size: 6.3cqw;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.card__name,
+.card__expiry {
+  position: absolute;
+  bottom: 8%;
+  margin: 0;
+  color: var(--white);
+  font-size: 2.9cqw;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.card__name { left: 7.2%; }
+.card__expiry { right: 10%; }
+
+.card__cvc {
+  position: absolute;
+  right: 15.5%;
+  top: 48.8%;
+  transform: translateY(-50%);
+  color: var(--white);
+  font-size: 3.4cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================
+   Form
+   ========================================================== */
+.panel {
+  padding: 80px 22px 48px;
+}
+
+.form {
+  display: grid;
+  gap: 26px;
+}
+
+.field { min-width: 0; }
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  color: var(--purple-950);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.input::placeholder { color: var(--gray-400); }
+
+.input:hover { border-color: var(--gray-400); }
+
+.input:focus {
+  outline: none;
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--white), var(--white)),
+    linear-gradient(90deg, var(--violet-400), var(--purple-300));
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+}
+
+.input[aria-invalid="true"] { border-color: var(--red-400); }
+
+.input[aria-invalid="true"]::placeholder { color: var(--red-400); }
+
+.input[aria-invalid="true"]:focus {
+  background-image:
+    linear-gradient(var(--white), var(--white)),
+    linear-gradient(90deg, var(--red-400), var(--red-400));
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  margin: 6px 0 0;
+  font-size: 11px;
+}
+
+.error__tag {
+  padding: 1px 6px;
+  border: 1px solid var(--red-400);
+  border-radius: 4px;
+  color: var(--red-400);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.error__hint {
+  color: rgba(33, 9, 47, 0.65);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.exp-inputs {
+  display: grid;
+  grid-template-columns: 60fr 40fr;
+  gap: 8px;
+}
+
+.exp-inputs > .input { min-width: 0; }
+
+.btn {
+  width: 100%;
+  height: 52px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--purple-950);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.btn:hover { background: hsl(278, 68%, 18%); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--violet-400); outline-offset: 3px; }
+
+/* ==========================================================
+   Completed state
+   ========================================================== */
+.complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.complete__title {
+  margin: 32px 0 0;
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+
+.complete__subtitle {
+  margin: 22px 0 0;
+  color: var(--gray-400);
+  font-size: 16px;
+}
+
+.complete .btn { margin-top: 16px; }
+
+/* ==========================================================
+   Attribution
+   ========================================================== */
+.attribution {
+  padding: 20px;
+  color: var(--gray-400);
+  font-size: 11px;
+  text-align: center;
+}
+
+.attribution a { color: hsl(228, 45%, 44%); }
+
+/* ==========================================================
+   Desktop — from 1024px the card sits on the left panel
+   ========================================================== */
+@media (min-width: 1024px) {
+  :root {
+    --card-w: clamp(300px, 31vw, 447px);
+    --card-left: clamp(13px, 11.2vw, 161px);
+    --card-top: 20vh;
+    --card-back-y: 117%;
+  }
+
+  .app {
+    display: flex;
+    align-items: stretch;
+    height: 100vh;
+  }
+
+  .visual {
+    flex: 0 0 483px;
+    height: auto;
+    min-height: 100vh;
+    background-image: url("./images/bg-main-desktop.png");
+    background-size: cover;
+  }
+
+  .panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 7.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .form,
+  .complete {
+    width: 100%;
+    max-width: 375px;
+  }
+
+  .row {
+    grid-template-columns: 46% 1fr;
+    gap: 14px;
+  }
+
+  .exp-inputs {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+
+  .complete__title { margin-top: 34px; }
+  .complete__subtitle { margin-top: 26px; }
+  .complete .btn { margin-top: 36px; }
+
+  /* Sits over the purple panel so the desktop page does not scroll */
+  .attribution {
+    position: absolute;
+    z-index: 2;
+    bottom: 18px;
+    left: 24px;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: left;
+  }
+
+  .attribution a { color: rgba(255, 255, 255, 0.85); }
+}
