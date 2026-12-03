@@ -185,6 +185,16 @@ input.addEventListener("blur", () => {
 - [W3C WAI — Forms tutorial](https://www.w3.org/WAI/tutorials/forms/)
 - [WebAIM — Contrast checker](https://webaim.org/resources/contrastchecker/)
 
+
+## Related projects
+
+More front-end work by [Pablo Bermejo](https://github.com/dimetuuna):
+
+- [Portfolio](https://github.com/dimetuuna/portfolio) — the bilingual Next.js site that presents this and every other project.
+- [Multi-step Form](https://github.com/dimetuuna/multi-step-form) — a four-step subscription flow built with Vite and TypeScript.
+- [Blog Preview Card](https://github.com/dimetuuna/blog-preview-card) — a blog card with hover and focus states in plain HTML and CSS.
+
+
 ## Author
 
 - Website — [Pablo Bermejo Pérez](https://dimetuuna.github.io/portfolio/en/)
